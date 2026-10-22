@@ -8,9 +8,11 @@
 
 ```
 [发现问题]    ── /dev-fix    ──→ 信息收集 → 分析 → 修复
+[缺陷分析]    ── /dev-analysis-bug-report ──→ 代码取证 → 根因推导 → 方案设计 → 报告落盘
+[报告复核]    ── /dev-review-analysis-report ──→ 独立核对 → 清单审查 → 原地修订 → 结论回写
 [新需求]      ── /dev-plan   ──→ 需求采访 → 计划 → 开发
 [统一UI设计]  ── /dev-unified-ui-design ──→ 资产扫描 → 规划复用 → 规范实现 → 弹性校验 → 审查交付
-[Android设计] ── /dev-android-unified-design ──→ 资产扫描 → 规划复用 → 规范实现 → 弹性校验 → 审查交付
+[Android设计] ── /dev-android-stitch-design ──→ 资产扫描 → 规划复用 → 规范实现 → 弹性校验 → 审查交付
 [代码理解]    ── /dev-analysis ─→ 阅读代码 → 生成文档
 [逆向反编译]  ── /dev-decompile ─→ 指纹识别 → 反编译 → 接口与架构沉淀
 [变更记录]    ── /dev-change ──→ 生成 CHANGELOG → 归档
@@ -24,9 +26,11 @@
 | Skill | 触发命令 | 用途 | 阶段/章节 |
 |-------|---------|------|----------|
 | [dev-fix](skills/dev-fix/) | `/dev-fix` | 修复 Bug 时信息收集 | 7阶段 |
+| [dev-analysis-bug-report](skills/dev-analysis-bug-report/) | `/dev-analysis-bug-report` | 深入代码取证与缺陷根因分析，生成标准报告 | 4阶段 |
+| [dev-review-analysis-report](skills/dev-review-analysis-report/) | `/dev-review-analysis-report` | 独立工程审计问题分析报告并原地修订 | 4步骤 |
 | [dev-plan](skills/dev-plan/) | `/dev-plan` | 新需求开发前规划 | 6阶段 |
 | [dev-unified-ui-design](skills/dev-unified-ui-design/) | `/dev-unified-ui-design` | 跨平台统一 UI/UX 设计系统与页面规范工作流 | 5阶段 |
-| [dev-android-unified-design](skills/dev-android-unified-design/) | `/dev-android-unified-design` | 现代 Android 统一 UI/UX 设计系统与页面规范工作流 | 5阶段 |
+| [dev-android-stitch-design](skills/dev-android-stitch-design/) | `/dev-android-stitch-design` | 现代 Android Stitch UI/UX 设计系统与页面规范工作流 | 5阶段 |
 | [dev-analysis](skills/dev-analysis/) | `/dev-analysis` | 已有代码功能分析与文档沉淀 | 3阶段 |
 | [dev-decompile](skills/dev-decompile/) | `/dev-decompile` | 安装包与库反编译、架构分析与接口提取 | 7阶段 |
 | [dev-change](skills/dev-change/) | `/dev-change` | 任务完成后变更记录 | 10章节 |
@@ -59,7 +63,7 @@
 可以只安装需要的 skill，也可以全部安装：
 
 ```bash
-cp -r dev-fix dev-plan dev-unified-ui-design dev-android-unified-design dev-analysis dev-decompile dev-change dev-commit ~/.claude/skills/
+cp -r dev-fix dev-analysis-bug-report dev-review-analysis-report dev-plan dev-unified-ui-design dev-android-stitch-design dev-analysis dev-decompile dev-change dev-commit ~/.claude/skills/
 ```
 
 ---
@@ -70,9 +74,11 @@ cp -r dev-fix dev-plan dev-unified-ui-design dev-android-unified-design dev-anal
 
 ```
 /dev-fix                    # 开始修复问题的信息收集流程
+/dev-analysis-bug-report    # 深入代码取证与缺陷根因分析，生成标准报告
+/dev-review-analysis-report # 独立工程审计问题分析报告并原地修订
 /dev-plan                   # 开始新需求的规划流程
 /dev-unified-ui-design      # 开始跨平台统一 UI 设计系统与规范审查流程
-/dev-android-unified-design # 开始 Android 统一 UI 设计系统与规范审查流程
+/dev-android-stitch-design  # 开始 Android Stitch UI 设计系统与规范审查流程
 /dev-analysis               # 开始分析已有功能并生成功能文档
 /dev-decompile              # 开始安装包/依赖库反编译与逆向分析
 /dev-change                 # 生成本次变更的 CHANGELOG
@@ -90,6 +96,19 @@ skills/
 ├── dev-fix/
 │   ├── SKILL.md              # 技能定义
 │   └── USAGE.md              # 使用文档
+├── dev-analysis-bug-report/
+│   ├── SKILL.md              # 技能定义
+│   ├── README.md             # 快速入口
+│   ├── USAGE.md              # 使用文档
+│   ├── TEMPLATE.md           # 报告模板导引
+│   └── assets/
+│       └── bug-report-template.md # 标准问题分析报告模板
+├── dev-review-analysis-report/
+│   ├── SKILL.md              # 技能定义
+│   ├── README.md             # 快速入口
+│   ├── USAGE.md              # 使用文档
+│   └── assets/
+│       └── review-checklist.md    # 独立复核检查清单与分级标准
 ├── dev-plan/
 │   ├── SKILL.md              # 技能定义
 │   └── USAGE.md              # 使用文档
@@ -98,7 +117,7 @@ skills/
 │   ├── README.md             # 快速入口
 │   ├── USAGE.md              # 使用文档
 │   └── TEMPLATE.md           # 交付与核对模板
-├── dev-android-unified-design/
+├── dev-android-stitch-design/
 │   ├── SKILL.md              # 技能定义
 │   ├── README.md             # 快速入口
 │   ├── USAGE.md              # 使用文档

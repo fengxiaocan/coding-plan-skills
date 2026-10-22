@@ -11,9 +11,11 @@ This repository contains command-driven skills that form a complete development 
 | Command | Purpose | Trigger |
 |---------|---------|---------|
 | `/dev-fix` | Structured bug investigation & debugging | When fixing bugs, crashes, or errors |
+| `/dev-analysis-bug-report` | Code-level bug evidence gathering & root cause analysis | When diagnosing bugs and designing fix plans without modifying code |
+| `/dev-review-analysis-report` | Independent peer-review & in-place revision of bug reports | When verifying existing bug analysis reports against the codebase |
 | `/dev-plan` | Development planning before coding | When building new features |
 | `/dev-unified-ui-design` | Cross-platform unified UI/UX design system & responsive styling | When designing/implementing/refactoring cross-platform UI |
-| `/dev-android-unified-design` | Unified Android UI/UX design system & Compose styling | When designing/implementing/refactoring Android UI |
+| `/dev-android-stitch-design` | Unified Android Stitch UI/UX design system & Compose styling | When designing/implementing/refactoring Android UI |
 | `/dev-analysis` | Code comprehension & architecture documentation | When understanding or documenting code |
 | `/dev-decompile`| APK/library decompilation, API extraction & reverse engineering | When decompiling or reverse engineering Android apps/libraries |
 | `/dev-change` | Automated changelog generation | When a task is completed |
@@ -37,9 +39,11 @@ These skills enforce a structured workflow:
 
 ```
 [Bug Report]      ── /dev-fix            ──→  Interview → Evidence → Analysis → Fix
+[Bug Analysis]    ── /dev-analysis-bug-report ──→  Evidence → Root Cause → Fix Design → Save Report
+[Report Review]   ── /dev-review-analysis-report ─→ Independent Audit → In-place Revision → Verdict
 [Feature Request] ── /dev-plan           ──→  Interview → Plan → Acceptance → Code
 [Unified UI Design]── /dev-unified-ui-design ─→ Scan Tokens → Architecture → Strict Tokens → Responsive → Review
-[Android UI/UX]   ── /dev-android-unified-design ──→  Scan Tokens → Architecture → Strict Tokens → Responsive → Review
+[Android UI/UX]   ── /dev-android-stitch-design ──→  Scan Tokens → Architecture → Strict Tokens → Responsive → Review
 [Code Analysis]   ── /dev-analysis       ──→  Read Code → Flow Analysis → Doc
 [Decompile]       ── /dev-decompile      ──→  Fingerprint → Multi-engine Decompile → API & Flow Doc
 [Task Done]       ── /dev-change         ──→  Auto-generated CHANGELOG
@@ -63,6 +67,26 @@ Before fixing anything, the AI must:
 
 **Constraint:** Maximum 3 questions per turn. No guessing without evidence.
 
+### `/dev-analysis-bug-report` — Bug Analysis & Fix Design Report (4 Phases)
+
+Investigates codebase evidence and designs an actionable fix plan without touching business code:
+1. Context & Scope Clarification: Lock project root, extract symptom details, and check `docs/bug-reports/`
+2. Evidence Gathering & Root Cause: Build verifiable evidence items (`E-01`, `E-02`...) with accurate line numbers, evaluate competing hypotheses with confidence levels
+3. Fix Architecture & Risk Evaluation: Contrast minimal safe fix vs. long-term refactoring; detail step-by-step implementation, boundary defenses, and test matrix
+4. Standard Report Generation: Save Markdown report to `docs/bug-reports/BUG-YYYYMMDD-<slug>.md` with review blocks
+
+**Core Rule:** Strictly analysis only. Zero edits to business code, tests, or configurations.
+
+### `/dev-review-analysis-report` — Bug Report Peer-Review & In-Place Revision (4 Steps)
+
+Performs independent engineering audit of existing bug analysis reports:
+1. Discovery & Single-Target Match: Safely locate the unique target report in `docs/bug-reports/`
+2. Independent Source Verification: Re-check source code, call chains, and logs against the 8-dimension review checklist
+3. Finding Categorization: Tag issues as `Blocker`, `Major`, or `Minor` with IDs `R-01`, `R-02`...
+4. In-Place Revision & Verdict: Directly revise mistakes in the report body, append audit history under `## Review Record`, update metadata (`status`: Approved / Needs Revision / Needs Evidence)
+
+**Core Rule:** In-place revision of the existing document. Never touch business code or create redundant review files.
+
 ### `/dev-plan` — Development Planning (6 Phases)
 
 Before building anything, the AI must:
@@ -84,7 +108,7 @@ Enforces cross-platform design consistency across Web, Mobile (iOS/Android), Des
 
 **Core Rule:** UI screens assemble components; Design System decides what components look like.
 
-### `/dev-android-unified-design` — Android Unified UI/UX Design System (5 Phases)
+### `/dev-android-stitch-design` — Android Stitch UI/UX Design System (5 Phases)
 
 Enforces Google Stitch design language and unified Design System for Android Jetpack Compose / View apps:
 1. Scan & Inventory: Check existing Design Tokens (`Color`, `Typography`, `Shape`, `Dimensions`) and shared component library (`AppButton`, `AppCard`, `AppListItem`, `AppDialog`, etc.)
@@ -160,7 +184,7 @@ Copy the desired skill directories into your Claude Code skills folder. Install 
 
 Example — install all skills:
 ```bash
-cp -r dev-fix dev-plan dev-unified-ui-design dev-android-unified-design dev-analysis dev-decompile dev-change dev-commit ~/.claude/skills/
+cp -r dev-fix dev-analysis-bug-report dev-review-analysis-report dev-plan dev-unified-ui-design dev-android-stitch-design dev-analysis dev-decompile dev-change dev-commit ~/.claude/skills/
 ```
 
 ---
