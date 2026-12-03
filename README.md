@@ -10,7 +10,8 @@
 [发现问题]    ── /dev-fix    ──→ 信息收集 → 分析 → 修复
 [缺陷分析]    ── /dev-analysis-bug-report ──→ 代码取证 → 根因推导 → 方案设计 → 报告落盘
 [报告复核]    ── /dev-review-analysis-report ──→ 独立核对 → 清单审查 → 原地修订 → 结论回写
-[新需求]      ── /dev-plan   ──→ 需求采访 → 计划 → 开发
+[新需求]      ── /dev-new-needs ──→ 需求采访 → 计划 → 开发
+[设计计划]    ── /dev-design-plan ──→ 代码调研 → 任务说明书 → 方案步骤 → 验收回归清单 → 实施
 [统一UI设计]  ── /dev-unified-ui-design ──→ 资产扫描 → 规划复用 → 规范实现 → 弹性校验 → 审查交付
 [Android设计] ── /dev-android-stitch-design ──→ 资产扫描 → 规划复用 → 规范实现 → 弹性校验 → 审查交付
 [代码理解]    ── /dev-analysis ─→ 阅读代码 → 生成文档
@@ -28,7 +29,8 @@
 | [dev-fix](skills/dev-fix/) | `/dev-fix` | 修复 Bug 时信息收集 | 7阶段 |
 | [dev-analysis-bug-report](skills/dev-analysis-bug-report/) | `/dev-analysis-bug-report` | 深入代码取证与缺陷根因分析，生成标准报告 | 4阶段 |
 | [dev-review-analysis-report](skills/dev-review-analysis-report/) | `/dev-review-analysis-report` | 独立工程审计问题分析报告并原地修订 | 4步骤 |
-| [dev-plan](skills/dev-plan/) | `/dev-plan` | 新需求开发前规划 | 6阶段 |
+| [dev-new-needs](skills/dev-new-needs/) | `/dev-new-needs` | 新需求开发前规划 | 6阶段 |
+| [dev-design-plan](skills/dev-design-plan/) | `/dev-design-plan` | 结合代码调研的结构化任务说明书、技术方案步骤、验收与回归清单及实施 | 4阶段 |
 | [dev-unified-ui-design](skills/dev-unified-ui-design/) | `/dev-unified-ui-design` | 跨平台统一 UI/UX 设计系统与页面规范工作流 | 5阶段 |
 | [dev-android-stitch-design](skills/dev-android-stitch-design/) | `/dev-android-stitch-design` | 现代 Android Stitch UI/UX 设计系统与页面规范工作流 | 5阶段 |
 | [dev-analysis](skills/dev-analysis/) | `/dev-analysis` | 已有代码功能分析与文档沉淀 | 3阶段 |
@@ -63,7 +65,7 @@
 可以只安装需要的 skill，也可以全部安装：
 
 ```bash
-cp -r dev-fix dev-analysis-bug-report dev-review-analysis-report dev-plan dev-unified-ui-design dev-android-stitch-design dev-analysis dev-decompile dev-change dev-commit ~/.claude/skills/
+cp -r dev-fix dev-analysis-bug-report dev-review-analysis-report dev-new-needs dev-design-plan dev-unified-ui-design dev-android-stitch-design dev-analysis dev-decompile dev-change dev-commit ~/.claude/skills/
 ```
 
 ---
@@ -76,7 +78,8 @@ cp -r dev-fix dev-analysis-bug-report dev-review-analysis-report dev-plan dev-un
 /dev-fix                    # 开始修复问题的信息收集流程
 /dev-analysis-bug-report    # 深入代码取证与缺陷根因分析，生成标准报告
 /dev-review-analysis-report # 独立工程审计问题分析报告并原地修订
-/dev-plan                   # 开始新需求的规划流程
+/dev-new-needs              # 开始新需求的规划流程
+/dev-design-plan            # 调研代码并生成任务说明书、技术方案、验收清单后实施
 /dev-unified-ui-design      # 开始跨平台统一 UI 设计系统与规范审查流程
 /dev-android-stitch-design  # 开始 Android Stitch UI 设计系统与规范审查流程
 /dev-analysis               # 开始分析已有功能并生成功能文档
@@ -109,9 +112,16 @@ skills/
 │   ├── USAGE.md              # 使用文档
 │   └── assets/
 │       └── review-checklist.md    # 独立复核检查清单与分级标准
-├── dev-plan/
+├── dev-new-needs/
 │   ├── SKILL.md              # 技能定义
 │   └── USAGE.md              # 使用文档
+├── dev-design-plan/
+│   ├── SKILL.md              # 技能定义
+│   ├── README.md             # 快速入口
+│   ├── USAGE.md              # 使用文档
+│   ├── TEMPLATE.md           # 模板结构导引
+│   └── assets/
+│       └── design-plan-template.md # 标准开发设计计划模板
 ├── dev-unified-ui-design/
 │   ├── SKILL.md              # 技能定义
 │   ├── README.md             # 快速入口

@@ -13,7 +13,8 @@ This repository contains command-driven skills that form a complete development 
 | `/dev-fix` | Structured bug investigation & debugging | When fixing bugs, crashes, or errors |
 | `/dev-analysis-bug-report` | Code-level bug evidence gathering & root cause analysis | When diagnosing bugs and designing fix plans without modifying code |
 | `/dev-review-analysis-report` | Independent peer-review & in-place revision of bug reports | When verifying existing bug analysis reports against the codebase |
-| `/dev-plan` | Development planning before coding | When building new features |
+| `/dev-new-needs` | Development planning before coding | When building new features |
+| `/dev-design-plan` | Codebase-grounded task spec, design options, steps & acceptance/regression checklist | When designing an engineering implementation plan before coding |
 | `/dev-unified-ui-design` | Cross-platform unified UI/UX design system & responsive styling | When designing/implementing/refactoring cross-platform UI |
 | `/dev-android-stitch-design` | Unified Android Stitch UI/UX design system & Compose styling | When designing/implementing/refactoring Android UI |
 | `/dev-analysis` | Code comprehension & architecture documentation | When understanding or documenting code |
@@ -41,7 +42,8 @@ These skills enforce a structured workflow:
 [Bug Report]      ── /dev-fix            ──→  Interview → Evidence → Analysis → Fix
 [Bug Analysis]    ── /dev-analysis-bug-report ──→  Evidence → Root Cause → Fix Design → Save Report
 [Report Review]   ── /dev-review-analysis-report ─→ Independent Audit → In-place Revision → Verdict
-[Feature Request] ── /dev-plan           ──→  Interview → Plan → Acceptance → Code
+[Feature Request] ── /dev-new-needs      ──→  Interview → Plan → Acceptance → Code
+[Design Plan]     ── /dev-design-plan    ──→  Code Survey → Task Spec → Design & Steps → Acceptance & Regression → Code
 [Unified UI Design]── /dev-unified-ui-design ─→ Scan Tokens → Architecture → Strict Tokens → Responsive → Review
 [Android UI/UX]   ── /dev-android-stitch-design ──→  Scan Tokens → Architecture → Strict Tokens → Responsive → Review
 [Code Analysis]   ── /dev-analysis       ──→  Read Code → Flow Analysis → Doc
@@ -87,7 +89,7 @@ Performs independent engineering audit of existing bug analysis reports:
 
 **Core Rule:** In-place revision of the existing document. Never touch business code or create redundant review files.
 
-### `/dev-plan` — Development Planning (6 Phases)
+### `/dev-new-needs` — Development Planning (6 Phases)
 
 Before building anything, the AI must:
 1. Interview requirements (background, goals, scope, constraints)
@@ -96,6 +98,14 @@ Before building anything, the AI must:
 4. Generate an Acceptance Checklist — **wait for confirmation**
 5. Only then write code
 6. Deliver a completion report
+
+### `/dev-design-plan` — Engineering Design & Planning (4 Phases)
+
+Independent workflow grounded in codebase analysis, persisting structured plans to `docs/design-plans/PLAN-YYYYMMDD-<slug>.md`:
+1. Code Survey & Structured Task Specification (with lightweight clarification on critical ambiguities only) — **wait for confirmation**
+2. Technical Design & Implementation Steps (compare at least 2 candidate options, file-level changes, step-by-step plan, risks & rollback) — **wait for confirmation**
+3. Functional Acceptance & Regression Checklist + Persist Plan Document — **wait for confirmation**
+4. Implementation & Write-back (last phase: write code, run checks, and record actual verification results back into the plan document)
 
 ### `/dev-unified-ui-design` — Cross-Platform Unified UI/UX Design System (5 Phases)
 
@@ -184,7 +194,7 @@ Copy the desired skill directories into your Claude Code skills folder. Install 
 
 Example — install all skills:
 ```bash
-cp -r dev-fix dev-analysis-bug-report dev-review-analysis-report dev-plan dev-unified-ui-design dev-android-stitch-design dev-analysis dev-decompile dev-change dev-commit ~/.claude/skills/
+cp -r dev-fix dev-analysis-bug-report dev-review-analysis-report dev-new-needs dev-design-plan dev-unified-ui-design dev-android-stitch-design dev-analysis dev-decompile dev-change dev-commit ~/.claude/skills/
 ```
 
 ---
