@@ -19,6 +19,7 @@ This repository contains command-driven skills that form a complete development 
 | `/dev-android-stitch-design` | Unified Android Stitch UI/UX design system & Compose styling | When designing/implementing/refactoring Android UI |
 | `/dev-analysis` | Code comprehension & architecture documentation | When understanding or documenting code |
 | `/dev-decompile`| APK/library decompilation, API extraction & reverse engineering | When decompiling or reverse engineering Android apps/libraries |
+| `/dev-repo-cleanup-refactor` | Safe repository cleanup, deduplication, defensive boundary stripping & Godot refactoring | When cleaning up repos, deduplicating logic, stripping redundant internal checks, or refactoring Godot projects |
 | `/dev-change` | Automated changelog generation | When a task is completed |
 | `/dev-commit` | Auto stage, conventional commit & safe push | When committing and pushing changes |
 
@@ -48,6 +49,7 @@ These skills enforce a structured workflow:
 [Android UI/UX]   ── /dev-android-stitch-design ──→  Scan Tokens → Architecture → Strict Tokens → Responsive → Review
 [Code Analysis]   ── /dev-analysis       ──→  Read Code → Flow Analysis → Doc
 [Decompile]       ── /dev-decompile      ──→  Fingerprint → Multi-engine Decompile → API & Flow Doc
+[Repo Cleanup]    ── /dev-repo-cleanup-refactor ─→ Git Snapshot → Read-Only Audit → Confirm → Batched Refactor
 [Task Done]       ── /dev-change         ──→  Auto-generated CHANGELOG
 [Commit & Push]   ── /dev-commit         ──→  Stage → Conventional Commit → Safe Push
 ```
@@ -151,6 +153,14 @@ Structured workflow for decompiling and analyzing Android APK/XAPK/JAR/AAR packa
 
 **Output:** `docs/decompile/{app-name}/README.md` & `API_INVENTORY.md`
 
+### `/dev-repo-cleanup-refactor` — Repository Cleanup & Safe Refactoring (4 Phases)
+
+Safely slims down repositories, deduplicates LLM-generated logic, strips redundant internal defensive checks, and refactors codebases or Godot projects:
+1. Git Baseline Snapshot: Commit existing changes (`chore: snapshot before repo cleanup`) or provide the exact command for the user to run first
+2. Read-Only Audit & Checklist: Scan the repo without modifying files; output `DEL-*` (deletions), `DUP-*` (deduplication), `DEF-*` (internal defensive stripping), and `GODOT-*` (scene/resource references) — **wait for user confirmation**
+3. Batched Module Refactoring: Refactor one module at a time without compatibility wrappers/shims; keep internal code minimal with `assert()`, preserve external boundary validation, and verify `.tscn`/`.tres`/signals/`@export`/`call()`/`call_deferred()` in Godot projects
+4. Final Verification & Summary: Run checks, summarize exact changes, and hand off to `/dev-change` or `/dev-commit`
+
 ### `/dev-change` — Change Log (10 Sections)
 
 After task completion, automatically generates:
@@ -194,7 +204,7 @@ Copy the desired skill directories into your Claude Code skills folder. Install 
 
 Example — install all skills:
 ```bash
-cp -r dev-fix dev-analysis-bug-report dev-review-analysis-report dev-new-needs dev-design-plan dev-unified-ui-design dev-android-stitch-design dev-analysis dev-decompile dev-change dev-commit ~/.claude/skills/
+cp -r dev-fix dev-analysis-bug-report dev-review-analysis-report dev-new-needs dev-design-plan dev-unified-ui-design dev-android-stitch-design dev-analysis dev-decompile dev-repo-cleanup-refactor dev-change dev-commit ~/.claude/skills/
 ```
 
 ---

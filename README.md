@@ -16,6 +16,7 @@
 [Android设计] ── /dev-android-stitch-design ──→ 资产扫描 → 规划复用 → 规范实现 → 弹性校验 → 审查交付
 [代码理解]    ── /dev-analysis ─→ 阅读代码 → 生成文档
 [逆向反编译]  ── /dev-decompile ─→ 指纹识别 → 反编译 → 接口与架构沉淀
+[清理重构]    ── /dev-repo-cleanup-refactor ──→ Git 快照 → 只读审计清单 → 确认 → 分批重构
 [变更记录]    ── /dev-change ──→ 生成 CHANGELOG → 归档
 [提交推送]    ── /dev-commit ──→ 暂存 → 规范提交 → 安全推送
 ```
@@ -35,6 +36,7 @@
 | [dev-android-stitch-design](skills/dev-android-stitch-design/) | `/dev-android-stitch-design` | 现代 Android Stitch UI/UX 设计系统与页面规范工作流 | 5阶段 |
 | [dev-analysis](skills/dev-analysis/) | `/dev-analysis` | 已有代码功能分析与文档沉淀 | 3阶段 |
 | [dev-decompile](skills/dev-decompile/) | `/dev-decompile` | 安装包与库反编译、架构分析与接口提取 | 7阶段 |
+| [dev-repo-cleanup-refactor](skills/dev-repo-cleanup-refactor/) | `/dev-repo-cleanup-refactor` | Git 快照、只读审计、冗余清理、重复逻辑合并与安全重构（含 Godot） | 4阶段 |
 | [dev-change](skills/dev-change/) | `/dev-change` | 任务完成后变更记录 | 10章节 |
 | [dev-commit](skills/dev-commit/) | `/dev-commit` | 自动暂存、规范提交并安全推送 | 5阶段 |
 
@@ -65,7 +67,7 @@
 可以只安装需要的 skill，也可以全部安装：
 
 ```bash
-cp -r dev-fix dev-analysis-bug-report dev-review-analysis-report dev-new-needs dev-design-plan dev-unified-ui-design dev-android-stitch-design dev-analysis dev-decompile dev-change dev-commit ~/.claude/skills/
+cp -r dev-fix dev-analysis-bug-report dev-review-analysis-report dev-new-needs dev-design-plan dev-unified-ui-design dev-android-stitch-design dev-analysis dev-decompile dev-repo-cleanup-refactor dev-change dev-commit ~/.claude/skills/
 ```
 
 ---
@@ -84,6 +86,7 @@ cp -r dev-fix dev-analysis-bug-report dev-review-analysis-report dev-new-needs d
 /dev-android-stitch-design  # 开始 Android Stitch UI 设计系统与规范审查流程
 /dev-analysis               # 开始分析已有功能并生成功能文档
 /dev-decompile              # 开始安装包/依赖库反编译与逆向分析
+/dev-repo-cleanup-refactor  # Git 快照 → 只读审计清单 → 确认后按模块分批清理重构
 /dev-change                 # 生成本次变更的 CHANGELOG
 /dev-commit                 # 自动暂存、生成规范 Commit 并安全推送
 ```
@@ -144,6 +147,13 @@ skills/
 │   ├── TEMPLATE.md           # 文档模板
 │   ├── scripts/              # 跨平台逆向工具脚本
 │   └── references/           # 逆向参考手册与规则库
+├── dev-repo-cleanup-refactor/
+│   ├── SKILL.md              # 技能定义
+│   ├── README.md             # 快速入口
+│   ├── USAGE.md              # 使用文档
+│   ├── TEMPLATE.md           # 审计清单模板导引
+│   └── assets/
+│       └── cleanup-checklist-template.md # 只读审计与重构清单模板
 ├── dev-change/
 │   ├── SKILL.md              # 技能定义
 │   └── USAGE.md              # 使用文档
